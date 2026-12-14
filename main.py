@@ -48,6 +48,8 @@ def check(line: str) -> None:
         raise ValueError("line must be a single line")
     if line != line.strip():
         raise ValueError("leading or trailing whitespace")
+    if any(ord(c) < 32 or ord(c) == 127 for c in line):
+        raise ValueError("control characters present")
     # On-task: one excuse for being late, built on the doorman.
     low = line.lower()
     if "late" not in low:
