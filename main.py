@@ -66,6 +66,9 @@ def check(line: str) -> None:
     # One sentence, one beat: exactly one sentence terminator.
     if line.count(".") != 1 or "?" in line or "!" in line:
         raise ValueError("line must be exactly one sentence")
+    # Short is strong (criterion 5): keep the joke under 30 words.
+    if len(line.split()) > 30:
+        raise ValueError("line must stay under 30 words")
 
 
 def main(argv) -> int:
